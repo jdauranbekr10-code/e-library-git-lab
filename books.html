@@ -3,17 +3,49 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
     <title>E-Library - Kitoblar</title>
 </head>
 <body>
+
     <h1>Elektron kutubxona</h1>
     <h2>Kitoblar ro'yxati</h2>
 
-    <ul>
+    <input
+        type="text"
+        id="qidiruv"
+        placeholder="Kitob nomini kiriting..."
+        onkeyup="kitobQidirish()"
+    >
+
+    <ul id="kitoblar">
         <li>Python dasturlash asoslari</li>
         <li>Ma'lumotlar bazasi</li>
         <li>Axborot tizimlari</li>
         <li>Kompyuter tarmoqlari</li>
     </ul>
+
+    <script>
+        function kitobQidirish() {
+            let matn = document
+                .getElementById("qidiruv")
+                .value.toLowerCase();
+
+            let kitoblar = document
+                .querySelectorAll("#kitoblar li");
+
+            kitoblar.forEach(function(kitob) {
+                let nom = kitob.textContent.toLowerCase();
+
+                if (nom.includes(matn)) {
+                    kitob.style.display = "";
+                } else {
+                    kitob.style.display = "none";
+                }
+            });
+        }
+    </script>
+
 </body>
 </html>
